@@ -8,6 +8,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,7 +27,7 @@ class ExpenseRepositoryTest {
                 null,
                 new BigDecimal("12.50"),
                 ExpenseType.EXPENSE, "Food",
-                LocalDate.of(2026, 9, 23),
+                LocalDateTime.of(2026, 9, 23, 12, 30),
                 "Supermarket"
         );
     }
@@ -48,7 +49,7 @@ class ExpenseRepositoryTest {
         assertEquals(new BigDecimal("12.50"), found.getAmount());
         assertEquals(ExpenseType.EXPENSE, found.getType());
         assertEquals("Food", found.getCategory());
-        assertEquals(LocalDate.of(2026, 9, 23), found.getDate());
+        assertEquals(LocalDateTime.of(2026, 9, 23, 12, 30), found.getDate());
         assertEquals("Supermarket", found.getDescription());
     }
 

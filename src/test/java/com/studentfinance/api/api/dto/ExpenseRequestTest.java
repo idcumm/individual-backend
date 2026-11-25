@@ -6,7 +6,7 @@ import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,7 +22,7 @@ class ExpenseRequestTest {
         request.setAmount(new BigDecimal("12.50"));
         request.setType(ExpenseType.EXPENSE);
         request.setCategory("Food");
-        request.setDate(LocalDate.of(2026, 9, 23));
+        request.setDate(LocalDateTime.of(2026, 9, 23, 19, 30));
         request.setDescription("Supermarket");
         return request;
     }

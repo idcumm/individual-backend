@@ -13,7 +13,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -42,7 +42,7 @@ class ExpenseControllerTest {
             new BigDecimal("12.50"),
             ExpenseType.EXPENSE,
             "Food",
-            LocalDate.of(2026, 9, 23),
+            LocalDateTime.of(2026, 9, 23, 14, 30),
             "Supermarket"
     );
 
@@ -57,7 +57,7 @@ class ExpenseControllerTest {
                 .andExpect(jsonPath("$[0].amount").value(12.5))
                 .andExpect(jsonPath("$[0].type").value("EXPENSE"))
                 .andExpect(jsonPath("$[0].category").value("Food"))
-                .andExpect(jsonPath("$[0].date").value("2026-09-23"))
+                .andExpect(jsonPath("$[0].date").value("2026-09-23T14:30:00"))
                 .andExpect(jsonPath("$[0].description").value("Supermarket"));
     }
 
@@ -69,7 +69,7 @@ class ExpenseControllerTest {
                 {"amount": 12.50,
                 "type": "EXPENSE",
                 "category": "Food",
-                "date": "2026-09-23",
+                "date": "2026-09-23T14:30:00",
                 "description": "Supermarket"}
                 """;
 
@@ -83,7 +83,7 @@ class ExpenseControllerTest {
     @Test
     void postReturns400AndSavesNothingWhenTheBodyIsInvalid() throws Exception {
         String bodyWithoutAmount = """
-                {"type": "EXPENSE", "category": "Food", "date": "2026-09-23"}
+                {"type": "EXPENSE", "category": "Food", "date": "2026-09-23T14:30:00"}
                 """;
 
         mockMvc.perform(post("/expenses").contentType(MediaType.APPLICATION_JSON).content(bodyWithoutAmount))
@@ -114,7 +114,7 @@ class ExpenseControllerTest {
                 {"amount": 12.50,
                 "type": "EXPENSE",
                 "category": "Food",
-                "date": "2026-09-23",
+                "date": "2026-09-23T14:30:00",
                 "description": "Supermarket"}
                 """;
 
@@ -132,7 +132,7 @@ class ExpenseControllerTest {
                 {"amount": 12.50,
                 "type": "EXPENSE",
                 "category": "Food",
-                "date": "2026-09-23",
+                "date": "2026-09-23T14:30:00",
                 "description": "Supermarket"}
                 """;
 
@@ -149,7 +149,7 @@ class ExpenseControllerTest {
         String bodyWithoutAmount = """
                 {"type": "EXPENSE",
                 "category": "Food",
-                "date": "2026-09-23"}
+                "date": "2026-09-23T14:30:00"}
                 """;
 
         mockMvc.perform(put("/expenses/1")

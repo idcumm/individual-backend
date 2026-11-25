@@ -7,7 +7,7 @@ import com.studentfinance.api.dal.model.ExpenseType;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,7 +23,7 @@ class ExpenseMapperTest {
         request.setAmount(new BigDecimal("12.50"));
         request.setType(ExpenseType.EXPENSE);
         request.setCategory("Food");
-        request.setDate(LocalDate.of(2026, 9, 23));
+        request.setDate(LocalDateTime.of(2026, 9, 23, 20, 19));
         request.setDescription("Supermarket");
 
         Expense expense = mapper.toExpense(request);
@@ -32,13 +32,13 @@ class ExpenseMapperTest {
         assertEquals(new BigDecimal("12.50"), expense.getAmount());
         assertEquals(ExpenseType.EXPENSE, expense.getType());
         assertEquals("Food", expense.getCategory());
-        assertEquals(LocalDate.of(2026, 9, 23), expense.getDate());
+        assertEquals(LocalDateTime.of(2026, 9, 23, 20, 19), expense.getDate());
         assertEquals("Supermarket", expense.getDescription());
     }
 
     @Test
     void toResponseCopiesAllFields() {
-        Expense expense = new Expense(1L, new BigDecimal("12.50"), ExpenseType.INCOME, "Salary", LocalDate.of(2026, 9, 23), "September");
+        Expense expense = new Expense(1L, new BigDecimal("12.50"), ExpenseType.INCOME, "Salary", LocalDateTime.of(2026, 9, 23, 20, 19), "September");
 
         ExpenseResponse response = mapper.toResponse(expense);
 
@@ -46,7 +46,7 @@ class ExpenseMapperTest {
         assertEquals(new BigDecimal("12.50"), response.getAmount());
         assertEquals(ExpenseType.INCOME, response.getType());
         assertEquals("Salary", response.getCategory());
-        assertEquals(LocalDate.of(2026, 9, 23), response.getDate());
+        assertEquals(LocalDateTime.of(2026, 9, 23, 20, 19), response.getDate());
         assertEquals("September", response.getDescription());
     }
 }

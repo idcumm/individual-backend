@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -21,7 +22,7 @@ public class ExpenseRequest { // if some rule fails, Spring responds 400
     private String category;
 
     @NotNull
-    private LocalDate date;
+    private LocalDateTime date;
 
     @Size(max = 100)
     private String description;

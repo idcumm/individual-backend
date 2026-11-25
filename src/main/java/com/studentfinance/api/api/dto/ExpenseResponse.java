@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @AllArgsConstructor
@@ -14,6 +15,6 @@ public class ExpenseResponse {
     private BigDecimal amount;
     private ExpenseType type;
     private String category;
-    private LocalDate date;
+    private LocalDateTime date;
     private String description;
 }
