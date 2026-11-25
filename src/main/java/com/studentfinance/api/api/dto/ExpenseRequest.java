@@ -9,7 +9,7 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
-public class ExpenseRequest { // if some rule fails, service responds 400
+public class ExpenseRequest { // if some rule fails, Spring responds 400
     // Attributes
     @NotNull @PositiveOrZero @Digits(integer = 4, fraction = 2) // max 9999.99
     private BigDecimal amount;

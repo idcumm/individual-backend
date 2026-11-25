@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor // Used by ExpenseMapper to build the model
-@Entity
+@Entity // JPAEntity
 public class Expense {
     // Attributes
     @Id

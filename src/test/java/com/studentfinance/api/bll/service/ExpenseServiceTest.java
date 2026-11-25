@@ -3,6 +3,7 @@ package com.studentfinance.api.bll.service;
 import com.studentfinance.api.dal.model.Expense;
 import com.studentfinance.api.dal.repository.ExpenseRepository;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 
@@ -15,11 +16,11 @@ class ExpenseServiceTest {
     private final ExpenseRepository repository = mock(ExpenseRepository.class);
     private final ExpenseService service = new ExpenseService(repository);
 
-    // Tests
+    // Unit Tests
     @Test
-    void getAllExpensesReturnsWhatTheRepositoryHas() {
+    void getAllExpensesReturnsThemSortedByDateDescending() {
         List<Expense> expenses = List.of(new Expense(), new Expense());
-        when(repository.findAll()).thenReturn(expenses);
+        when(repository.findAll(Sort.by(Sort.Direction.DESC, "date"))).thenReturn(expenses);
 
         assertEquals(expenses, service.getAllExpenses());
     }

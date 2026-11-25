@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 // Uses a real database (H2, in memory) to check that Expense is saved and read correctly.
 // @DataJpaTest undoes the changes after each test, so tests do not affect each other.
+// Integration tests (@DataJpaTest + H2)
 @DataJpaTest
 class ExpenseRepositoryTest {
     // Attributes

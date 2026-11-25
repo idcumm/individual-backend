@@ -32,7 +32,7 @@ class ExpenseRequestTest {
         return validator.validate(request).isEmpty();
     }
 
-    // Tests
+    // Unit Tests
     @Test
     void validRequestIsAccepted() {
         assertTrue(isValid(validRequest()));

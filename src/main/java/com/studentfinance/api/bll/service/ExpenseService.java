@@ -3,6 +3,7 @@ package com.studentfinance.api.bll.service;
 import com.studentfinance.api.dal.model.Expense;
 import com.studentfinance.api.dal.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -14,7 +15,7 @@ public class ExpenseService {
 
     // Method getAllExpenses()
     public List<Expense> getAllExpenses() {
-        return repository.findAll();
+        return repository.findAll(Sort.by(Sort.Direction.DESC, "date")); // newest first
     }
 
     // Method addExpense()

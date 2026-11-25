@@ -16,7 +16,7 @@ class ExpenseMapperTest {
     // Attributes
     private final ExpenseMapper mapper = new ExpenseMapper();
 
-    // Test
+    // Unit Tests
     @Test
     void toExpenseCopiesAllFieldsAndLeavesIdEmpty() {
         ExpenseRequest request = new ExpenseRequest();

@@ -26,6 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 // Sends fake HTTP requests to the controller and checks the status code and the JSON.
+// Integration tests (@WebMvcTest + MockMvc)
 @WebMvcTest(ExpenseController.class)
 @Import(ExpenseMapper.class)
 class ExpenseControllerTest {
