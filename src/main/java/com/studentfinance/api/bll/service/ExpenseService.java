@@ -1,10 +1,15 @@
 package com.studentfinance.api.bll.service;
 
+import com.studentfinance.api.api.dto.ExpenseBalanceResponse;
 import com.studentfinance.api.dal.model.Expense;
+import com.studentfinance.api.dal.model.ExpenseType;
 import com.studentfinance.api.dal.repository.ExpenseRepository;
+import com.studentfinance.api.dal.repository.ExpenseTypeTotal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service // Spring creates one instance (bean)
@@ -35,5 +40,20 @@ public class ExpenseService {
         if (!repository.existsById(id)) return null;
         expense.setId(id);
         return repository.save(expense);
+    }
+
+    public ExpenseBalanceResponse totalBalance() {
+        BigDecimal income = BigDecimal.ZERO;
+        BigDecimal expense = BigDecimal.ZERO;
+
+        for (ExpenseTypeTotal row : repository.totalsByType()) {
+            if (row.getType() == ExpenseType.INCOME) {
+                income = row.getTotal();
+            } else {
+                expense = row.getTotal();
+            }
+        }
+
+        return new ExpenseBalanceResponse(income, expense);
     }
 }

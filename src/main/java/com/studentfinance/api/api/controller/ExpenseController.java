@@ -1,10 +1,12 @@
 package com.studentfinance.api.api.controller;
 
+import com.studentfinance.api.api.dto.ExpenseBalanceResponse;
 import com.studentfinance.api.api.dto.ExpenseRequest;
 import com.studentfinance.api.api.dto.ExpenseResponse;
 import com.studentfinance.api.api.mapper.ExpenseMapper;
 import com.studentfinance.api.dal.model.Expense;
 import com.studentfinance.api.bll.service.ExpenseService;
+import com.studentfinance.api.dal.model.ExpenseType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import jakarta.validation.Valid;
@@ -37,6 +39,14 @@ public class ExpenseController {
         return ResponseEntity.status(200).body(responses); // OK
     }
 
+    // Method getBalance()
+    @GetMapping("/balance")
+    public ResponseEntity<ExpenseBalanceResponse> getBalance() {
+        ExpenseBalanceResponse balance = service.totalBalance();
+        return ResponseEntity.status(200).body(balance);
+    }
+
+
     // Method addExpense()
     @PostMapping
     public ResponseEntity<ExpenseResponse> addExpense(@Valid @RequestBody ExpenseRequest request) {
@@ -53,6 +63,7 @@ public class ExpenseController {
         return ResponseEntity.status(404).build(); // Not Found
     }
 
+    // Method editExpense()
     @PutMapping("/{id}")
     public ResponseEntity<ExpenseResponse> editExpense(@PathVariable Long id, @Valid @RequestBody ExpenseRequest request) {
         Expense expense = mapper.toExpense(request);
@@ -60,5 +71,4 @@ public class ExpenseController {
         if (edited != null) return ResponseEntity.status(200).body(mapper.toResponse(edited)); // OK
         return ResponseEntity.status(404).build(); // Not Found
     }
-
 }
