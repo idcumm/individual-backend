@@ -1,5 +1,6 @@
 package com.studentfinance.api.api.controller;
 
+import com.studentfinance.api.api.dto.ExpenseBalanceResponse;
 import com.studentfinance.api.api.mapper.ExpenseMapper;
 import com.studentfinance.api.bll.service.ExpenseService;
 import com.studentfinance.api.dal.model.Expense;
@@ -158,5 +159,16 @@ class ExpenseControllerTest {
                 .andExpect(status().isBadRequest());
 
         verify(service, never()).editExpense(any(), any());
+    }
+
+    @Test
+    void getBalanceReturns200AndTheTotalsAsJson() throws Exception {
+        when(service.totalBalance())
+                .thenReturn(new ExpenseBalanceResponse(new BigDecimal("15.50"), new BigDecimal("17.25")));
+
+        mockMvc.perform(get("/expenses/balance"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.income").value(15.5))
+                .andExpect(jsonPath("$.expense").value(17.25));
     }
 }

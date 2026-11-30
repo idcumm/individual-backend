@@ -9,6 +9,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,5 +61,58 @@ class ExpenseRepositoryTest {
         repository.deleteById(id);
 
         assertFalse(repository.existsById(id));
+    }
+
+    @Test
+    void totalsAreEmptyWhenThereAreNoTransactions() {
+        List<ExpenseTypeTotal> balance = repository.totalsByType();
+        assertTrue(balance.isEmpty());
+    }
+
+    @Test
+    void tableHasIncomesAndNoExpenses() {
+        Expense income1 = newExpense();
+        income1.setType(ExpenseType.INCOME);
+        repository.save(income1);
+
+        Expense income2 = newExpense();
+        income2.setType(ExpenseType.INCOME);
+        income2.setAmount(BigDecimal.valueOf(2.5));
+        repository.save(income2);
+
+        List<ExpenseTypeTotal> balance = repository.totalsByType();
+
+        assertEquals(1, balance.size());
+        assertEquals(ExpenseType.INCOME, balance.getFirst().getType());
+        assertEquals(0, BigDecimal.valueOf(15).compareTo(balance.getFirst().getTotal()));
+    }
+
+    @Test
+    void tableHasIncomesAndExpenses() {
+        Expense income1 = newExpense();
+        income1.setType(ExpenseType.INCOME);
+        repository.save(income1);
+
+        Expense income2 = newExpense();
+        income2.setType(ExpenseType.INCOME);
+        income2.setAmount(BigDecimal.valueOf(2.5));
+        repository.save(income2);
+
+        Expense expense = newExpense();
+        expense.setAmount(BigDecimal.valueOf(17.5));
+        repository.save(expense);
+
+        List<ExpenseTypeTotal> balance = repository.totalsByType();
+
+        assertEquals(2, balance.size());
+
+        for (ExpenseTypeTotal typeTotal : balance) {
+            if (typeTotal.getType() == ExpenseType.INCOME) {
+                assertEquals(0, BigDecimal.valueOf(15).compareTo(typeTotal.getTotal()));
+            } else {
+                assertEquals(0, BigDecimal.valueOf(17.5).compareTo(typeTotal.getTotal()));
+            }
+        }
+
     }
 }
