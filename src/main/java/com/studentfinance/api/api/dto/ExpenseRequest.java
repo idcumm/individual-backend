@@ -24,7 +24,10 @@ public class ExpenseRequest { // if some rule fails, Spring responds 400
     @NotNull
     private LocalDateTime date;
 
-    @Size(max = 100)
+    @Size(max = 50)
+    private String title;
+
+    @Size(max = 255)
     private String description;
 
     // Setter category

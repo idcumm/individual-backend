@@ -44,7 +44,8 @@ class ExpenseControllerTest {
             ExpenseType.EXPENSE,
             "Food",
             LocalDateTime.of(2026, 9, 23, 14, 30),
-            "Supermarket"
+            "Supermarket",
+            "Weekly shopping"
     );
 
     // Tests
@@ -59,7 +60,8 @@ class ExpenseControllerTest {
                 .andExpect(jsonPath("$[0].type").value("EXPENSE"))
                 .andExpect(jsonPath("$[0].category").value("Food"))
                 .andExpect(jsonPath("$[0].date").value("2026-09-23T14:30:00"))
-                .andExpect(jsonPath("$[0].description").value("Supermarket"));
+                .andExpect(jsonPath("$[0].title").value("Supermarket"))
+                .andExpect(jsonPath("$[0].description").value("Weekly shopping"));
     }
 
     @Test

@@ -29,6 +29,8 @@ public class Expense {
 
     private LocalDateTime date;
 
+    private String title;
+
     private String description;
 
 }

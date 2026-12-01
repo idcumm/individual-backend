@@ -29,7 +29,8 @@ class ExpenseRepositoryTest {
                 new BigDecimal("12.50"),
                 ExpenseType.EXPENSE, "Food",
                 LocalDateTime.of(2026, 9, 23, 12, 30),
-                "Supermarket"
+                "Supermarket",
+                "Weekly shopping"
         );
     }
 
@@ -51,7 +52,8 @@ class ExpenseRepositoryTest {
         assertEquals(ExpenseType.EXPENSE, found.getType());
         assertEquals("Food", found.getCategory());
         assertEquals(LocalDateTime.of(2026, 9, 23, 12, 30), found.getDate());
-        assertEquals("Supermarket", found.getDescription());
+        assertEquals("Supermarket", found.getTitle());
+        assertEquals("Weekly shopping", found.getDescription());
     }
 
     @Test

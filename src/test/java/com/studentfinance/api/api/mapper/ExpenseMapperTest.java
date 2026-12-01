@@ -24,7 +24,8 @@ class ExpenseMapperTest {
         request.setType(ExpenseType.EXPENSE);
         request.setCategory("Food");
         request.setDate(LocalDateTime.of(2026, 9, 23, 20, 19));
-        request.setDescription("Supermarket");
+        request.setTitle("Supermarket");
+        request.setDescription("Weekly shopping");
 
         Expense expense = mapper.toExpense(request);
 
@@ -33,12 +34,20 @@ class ExpenseMapperTest {
         assertEquals(ExpenseType.EXPENSE, expense.getType());
         assertEquals("Food", expense.getCategory());
         assertEquals(LocalDateTime.of(2026, 9, 23, 20, 19), expense.getDate());
-        assertEquals("Supermarket", expense.getDescription());
+        assertEquals("Supermarket", expense.getTitle());
+        assertEquals("Weekly shopping", expense.getDescription());
     }
 
     @Test
     void toResponseCopiesAllFields() {
-        Expense expense = new Expense(1L, new BigDecimal("12.50"), ExpenseType.INCOME, "Salary", LocalDateTime.of(2026, 9, 23, 20, 19), "September");
+        Expense expense = new Expense(
+                1L,
+                new BigDecimal("12.50"),
+                ExpenseType.INCOME,
+                "Salary",
+                LocalDateTime.of(2026, 9, 23, 20, 19),
+                "September",
+                "Monthly pay");
 
         ExpenseResponse response = mapper.toResponse(expense);
 
@@ -47,6 +56,7 @@ class ExpenseMapperTest {
         assertEquals(ExpenseType.INCOME, response.getType());
         assertEquals("Salary", response.getCategory());
         assertEquals(LocalDateTime.of(2026, 9, 23, 20, 19), response.getDate());
-        assertEquals("September", response.getDescription());
+        assertEquals("September", response.getTitle());
+        assertEquals("Monthly pay", response.getDescription());
     }
 }

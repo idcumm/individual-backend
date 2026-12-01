@@ -23,7 +23,8 @@ class ExpenseRequestTest {
         request.setType(ExpenseType.EXPENSE);
         request.setCategory("Food");
         request.setDate(LocalDateTime.of(2026, 9, 23, 19, 30));
-        request.setDescription("Supermarket");
+        request.setTitle("Supermarket");
+        request.setDescription("Weekly shopping");
         return request;
     }
 
@@ -36,6 +37,13 @@ class ExpenseRequestTest {
     @Test
     void validRequestIsAccepted() {
         assertTrue(isValid(validRequest()));
+    }
+
+    @Test
+    void titleIsOptional() {
+        ExpenseRequest request = validRequest();
+        request.setTitle(null);
+        assertTrue(isValid(request));
     }
 
     @Test
@@ -116,9 +124,16 @@ class ExpenseRequestTest {
     }
 
     @Test
-    void descriptionCannotBeLongerThan100() {
+    void titleCannotBeLongerThan50() {
         ExpenseRequest request = validRequest();
-        request.setDescription("a".repeat(101));
+        request.setTitle("a".repeat(51));
+        assertFalse(isValid(request));
+    }
+
+    @Test
+    void descriptionCannotBeLongerThan255() {
+        ExpenseRequest request = validRequest();
+        request.setDescription("a".repeat(256));
         assertFalse(isValid(request));
     }
 }

@@ -15,6 +15,7 @@ public class ExpenseMapper {
                 request.getType(),
                 request.getCategory(),
                 request.getDate(),
+                request.getTitle(),
                 request.getDescription());
     }
 
@@ -26,6 +27,7 @@ public class ExpenseMapper {
                 expense.getType(),
                 expense.getCategory(),
                 expense.getDate(),
+                expense.getTitle(),
                 expense.getDescription());
     }
 }
