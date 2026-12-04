@@ -51,7 +51,7 @@ class ExpenseControllerTest {
     // Tests
     @Test
     void getReturnsTheExpensesAsJson() throws Exception {
-        when(service.getAllExpenses()).thenReturn(List.of(expense));
+        when(service.getExpenses()).thenReturn(List.of(expense));
 
         mockMvc.perform(get("/expenses"))
                 .andExpect(status().isOk())

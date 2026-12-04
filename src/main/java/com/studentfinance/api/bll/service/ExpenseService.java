@@ -1,15 +1,19 @@
 package com.studentfinance.api.bll.service;
 
 import com.studentfinance.api.api.dto.ExpenseBalanceResponse;
+import com.studentfinance.api.api.dto.ExpenseFilter;
 import com.studentfinance.api.dal.model.Expense;
 import com.studentfinance.api.dal.model.ExpenseType;
 import com.studentfinance.api.dal.repository.ExpenseRepository;
+import com.studentfinance.api.dal.repository.ExpenseSpecifications;
 import com.studentfinance.api.dal.repository.ExpenseTypeTotal;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service // Spring creates one instance (bean)
@@ -18,9 +22,17 @@ public class ExpenseService {
     // Attributes
     private final ExpenseRepository repository;
 
-    // Method getAllExpenses()
-    public List<Expense> getAllExpenses() {
-        return repository.findAll(Sort.by(Sort.Direction.DESC, "date")); // newest first
+    // Method getExpenses()
+    public List<Expense> getExpenses(ExpenseFilter filter) {
+        List<Specification<Expense>> specs = new ArrayList<>();
+
+        if (filter.from() != null) {specs.add(ExpenseSpecifications.from(filter.from()));}
+        if (filter.to() != null) {specs.add(ExpenseSpecifications.to(filter.to()));}
+        if (filter.type() != null) {specs.add(ExpenseSpecifications.hasType(filter.type()));}
+        if (filter.category() != null && !filter.category().isBlank()) {specs.add(ExpenseSpecifications.hasCategory(filter.category()));}
+        if (filter.q() != null && !filter.q().isBlank()) {specs.add(ExpenseSpecifications.search(filter.q()));}
+
+        return repository.findAll(Specification.allOf(specs), Sort.by(Sort.Direction.DESC, "date")); // newest first
     }
 
     // Method addExpense()

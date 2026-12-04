@@ -1,12 +1,12 @@
 package com.studentfinance.api.api.controller;
 
 import com.studentfinance.api.api.dto.ExpenseBalanceResponse;
+import com.studentfinance.api.api.dto.ExpenseFilter;
 import com.studentfinance.api.api.dto.ExpenseRequest;
 import com.studentfinance.api.api.dto.ExpenseResponse;
 import com.studentfinance.api.api.mapper.ExpenseMapper;
 import com.studentfinance.api.dal.model.Expense;
 import com.studentfinance.api.bll.service.ExpenseService;
-import com.studentfinance.api.dal.model.ExpenseType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import jakarta.validation.Valid;
@@ -29,8 +29,8 @@ public class ExpenseController {
 
     // Method getExpenses()
     @GetMapping
-    public ResponseEntity<List<ExpenseResponse>> getExpenses() {
-        List<Expense> expenses = service.getAllExpenses();
+    public ResponseEntity<List<ExpenseResponse>> getExpenses(ExpenseFilter filter) {
+        List<Expense> expenses = service.getExpenses(filter);
         List<ExpenseResponse> responses = new ArrayList<>();
         for (Expense expense : expenses) {
             ExpenseResponse r = mapper.toResponse(expense);

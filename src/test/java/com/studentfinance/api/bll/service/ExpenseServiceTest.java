@@ -38,11 +38,11 @@ class ExpenseServiceTest {
 
     // Unit Tests
     @Test
-    void getAllExpensesReturnsThemSortedByDateDescending() {
+    void getExpensesReturnsThemSortedByDateDescending() {
         List<Expense> expenses = List.of(new Expense(), new Expense());
         when(repository.findAll(Sort.by(Sort.Direction.DESC, "date"))).thenReturn(expenses);
 
-        assertEquals(expenses, service.getAllExpenses());
+        assertEquals(expenses, service.getExpenses());
     }
 
     @Test
