@@ -1,6 +1,7 @@
 package com.studentfinance.api.bll.service;
 
 import com.studentfinance.api.api.dto.ExpenseBalanceResponse;
+import com.studentfinance.api.api.dto.ExpenseFilter;
 import com.studentfinance.api.dal.model.Expense;
 import com.studentfinance.api.dal.model.ExpenseType;
 import com.studentfinance.api.dal.repository.ExpenseRepository;
@@ -11,6 +12,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -39,10 +41,11 @@ class ExpenseServiceTest {
     // Unit Tests
     @Test
     void getExpensesReturnsThemSortedByDateDescending() {
+        ExpenseFilter filter = new ExpenseFilter(null, null, null, null, null);
         List<Expense> expenses = List.of(new Expense(), new Expense());
-        when(repository.findAll(Sort.by(Sort.Direction.DESC, "date"))).thenReturn(expenses);
+        when(repository.findAll(any(Specification.class), eq(Sort.by(Sort.Direction.DESC, "date")))).thenReturn(expenses);
 
-        assertEquals(expenses, service.getExpenses());
+        assertEquals(expenses, service.getExpenses(filter));
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.studentfinance.api.api.controller;
 
 import com.studentfinance.api.api.dto.ExpenseBalanceResponse;
+import com.studentfinance.api.api.dto.ExpenseFilter;
 import com.studentfinance.api.api.mapper.ExpenseMapper;
 import com.studentfinance.api.bll.service.ExpenseService;
 import com.studentfinance.api.dal.model.Expense;
@@ -51,7 +52,8 @@ class ExpenseControllerTest {
     // Tests
     @Test
     void getReturnsTheExpensesAsJson() throws Exception {
-        when(service.getExpenses()).thenReturn(List.of(expense));
+        ExpenseFilter filter = new ExpenseFilter(null, null, null, null, null);
+        when(service.getExpenses(filter)).thenReturn(List.of(expense));
 
         mockMvc.perform(get("/expenses"))
                 .andExpect(status().isOk())
@@ -82,7 +84,7 @@ class ExpenseControllerTest {
                 .andExpect(jsonPath("$.category").value("Food"));
     }
 
-    // Each validation rule is tested in ExpenseRequestTest; here we only check that the controller applies them
+    // Each validation rule is tested in ExpenseRequestTest; here i only check that the controller applies them
     @Test
     void postReturns400AndSavesNothingWhenTheBodyIsInvalid() throws Exception {
         String bodyWithoutAmount = """
