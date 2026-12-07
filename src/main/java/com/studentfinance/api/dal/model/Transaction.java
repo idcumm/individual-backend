@@ -12,9 +12,10 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor // Used by ExpenseMapper to build the model
+@AllArgsConstructor // Used by TransactionMapper to build the model
 @Entity // JPAEntity
-public class Expense {
+@Table(name = "transactions")
+public class Transaction {
     // Attributes
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,7 +24,7 @@ public class Expense {
     private BigDecimal amount;
 
     @Enumerated(EnumType.STRING)
-    private ExpenseType type;
+    private TransactionType type;
 
     private String category;
 

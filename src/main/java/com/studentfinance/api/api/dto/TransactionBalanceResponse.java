@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 @Getter
 @AllArgsConstructor
-public class ExpenseBalanceResponse {
+public class TransactionBalanceResponse {
     private BigDecimal income;
     private BigDecimal expense;
 

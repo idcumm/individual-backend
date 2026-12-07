@@ -1,6 +1,6 @@
 package com.studentfinance.api.api.dto;
 
-import com.studentfinance.api.dal.model.ExpenseType;
+import com.studentfinance.api.dal.model.TransactionType;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -10,13 +10,13 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-public class ExpenseRequest { // if some rule fails, Spring responds 400
+public class TransactionRequest { // if some rule fails, Spring responds 400
     // Attributes
     @NotNull @PositiveOrZero @Digits(integer = 4, fraction = 2) // max 9999.99
     private BigDecimal amount;
 
     @NotNull
-    private ExpenseType type;
+    private TransactionType type;
 
     @NotBlank @Size(max = 30)
     private String category;

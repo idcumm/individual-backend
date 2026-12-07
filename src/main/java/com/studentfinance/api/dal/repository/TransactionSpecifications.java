@@ -1,29 +1,29 @@
 package com.studentfinance.api.dal.repository;
 
-import com.studentfinance.api.dal.model.Expense;
-import com.studentfinance.api.dal.model.ExpenseType;
+import com.studentfinance.api.dal.model.Transaction;
+import com.studentfinance.api.dal.model.TransactionType;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;
 
-public class ExpenseSpecifications {
-    public static Specification<Expense> hasType(ExpenseType type) {
+public class TransactionSpecifications {
+    public static Specification<Transaction> hasType(TransactionType type) {
         return (root, query, cb) -> cb.equal(root.get("type"), type);
     }
 
-    public static Specification<Expense> hasCategory(String category) {
+    public static Specification<Transaction> hasCategory(String category) {
         return (root, query, cb) -> cb.equal(root.get("category"), category);
     }
 
-    public static Specification<Expense> from(LocalDate from) {
+    public static Specification<Transaction> from(LocalDate from) {
         return (root, query, cb) -> cb.greaterThanOrEqualTo(root.get("date"), from.atStartOfDay());
     }
 
-    public static Specification<Expense> to(LocalDate to) {
+    public static Specification<Transaction> to(LocalDate to) {
         return (root, query, cb) -> cb.lessThan(root.get("date"), to.plusDays(1).atStartOfDay());
     }
 
-    public static Specification<Expense> search(String q) {
+    public static Specification<Transaction> search(String q) {
         return (root, query, cb) -> {
             String text = q.toLowerCase();
             return cb.or(

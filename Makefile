@@ -8,7 +8,7 @@ dev-run:
 
 # Shows what is stored in the local DB
 dev-view:
-	docker exec sf-db psql -U sf -d studentfinance -c 'select * from expense;'
+	docker exec sf-db psql -U sf -d studentfinance -c 'select * from transactions;'
 
 run:
 	./gradlew bootRun

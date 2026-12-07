@@ -1,6 +1,6 @@
 package com.studentfinance.api.api.dto;
 
-import com.studentfinance.api.dal.model.ExpenseType;
+import com.studentfinance.api.dal.model.TransactionType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import java.math.BigDecimal;
@@ -9,11 +9,11 @@ import java.time.LocalDateTime;
 
 @Getter
 @AllArgsConstructor
-public class ExpenseResponse {
+public class TransactionResponse {
     // Attributes
     private Long id;
     private BigDecimal amount;
-    private ExpenseType type;
+    private TransactionType type;
     private String category;
     private LocalDateTime date;
     private String title;

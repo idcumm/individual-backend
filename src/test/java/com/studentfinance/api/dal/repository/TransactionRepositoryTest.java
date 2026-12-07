@@ -1,7 +1,7 @@
 package com.studentfinance.api.dal.repository;
 
-import com.studentfinance.api.dal.model.Expense;
-import com.studentfinance.api.dal.model.ExpenseType;
+import com.studentfinance.api.dal.model.Transaction;
+import com.studentfinance.api.dal.model.TransactionType;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -13,21 +13,21 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// Uses a real database (H2, in memory) to check that Expense is saved and read correctly.
+// Uses a real database (H2, in memory) to check that Transaction is saved and read correctly.
 // @DataJpaTest undoes the changes after each test, so tests do not affect each other.
 // Integration tests (@DataJpaTest + H2)
 @DataJpaTest
-class ExpenseRepositoryTest {
+class TransactionRepositoryTest {
     // Attributes
     @Autowired
-    private ExpenseRepository repository;
+    private TransactionRepository repository;
 
-    // Method newExpense()
-    private Expense newExpense() {
-        return new Expense(
+    // Method newTransaction()
+    private Transaction newTransaction() {
+        return new Transaction(
                 null,
                 new BigDecimal("12.50"),
-                ExpenseType.EXPENSE, "Food",
+                TransactionType.EXPENSE, "Food",
                 LocalDateTime.of(2026, 9, 23, 12, 30),
                 "Supermarket",
                 "Weekly shopping"
@@ -36,20 +36,20 @@ class ExpenseRepositoryTest {
 
     // Tests
     @Test
-    void saveGivesTheExpenseAnId() {
-        Expense saved = repository.save(newExpense());
+    void saveGivesTheTransactionAnId() {
+        Transaction saved = repository.save(newTransaction());
 
         assertNotNull(saved.getId());
     }
 
     @Test
-    void savedExpenseCanBeReadBack() {
-        Long id = repository.saveAndFlush(newExpense()).getId();
+    void savedTransactionCanBeReadBack() {
+        Long id = repository.saveAndFlush(newTransaction()).getId();
 
-        Expense found = repository.findById(id).orElseThrow();
+        Transaction found = repository.findById(id).orElseThrow();
 
         assertEquals(new BigDecimal("12.50"), found.getAmount());
-        assertEquals(ExpenseType.EXPENSE, found.getType());
+        assertEquals(TransactionType.EXPENSE, found.getType());
         assertEquals("Food", found.getCategory());
         assertEquals(LocalDateTime.of(2026, 9, 23, 12, 30), found.getDate());
         assertEquals("Supermarket", found.getTitle());
@@ -57,8 +57,8 @@ class ExpenseRepositoryTest {
     }
 
     @Test
-    void deletedExpenseNoLongerExists() {
-        Long id = repository.save(newExpense()).getId();
+    void deletedTransactionNoLongerExists() {
+        Long id = repository.save(newTransaction()).getId();
 
         repository.deleteById(id);
 
@@ -67,49 +67,49 @@ class ExpenseRepositoryTest {
 
     @Test
     void totalsAreEmptyWhenThereAreNoTransactions() {
-        List<ExpenseTypeTotal> balance = repository.totalsByType();
+        List<TransactionTypeTotal> balance = repository.totalsByType();
         assertTrue(balance.isEmpty());
     }
 
     @Test
     void tableHasIncomesAndNoExpenses() {
-        Expense income1 = newExpense();
-        income1.setType(ExpenseType.INCOME);
+        Transaction income1 = newTransaction();
+        income1.setType(TransactionType.INCOME);
         repository.save(income1);
 
-        Expense income2 = newExpense();
-        income2.setType(ExpenseType.INCOME);
+        Transaction income2 = newTransaction();
+        income2.setType(TransactionType.INCOME);
         income2.setAmount(BigDecimal.valueOf(2.5));
         repository.save(income2);
 
-        List<ExpenseTypeTotal> balance = repository.totalsByType();
+        List<TransactionTypeTotal> balance = repository.totalsByType();
 
         assertEquals(1, balance.size());
-        assertEquals(ExpenseType.INCOME, balance.getFirst().getType());
+        assertEquals(TransactionType.INCOME, balance.getFirst().getType());
         assertEquals(0, BigDecimal.valueOf(15).compareTo(balance.getFirst().getTotal()));
     }
 
     @Test
     void tableHasIncomesAndExpenses() {
-        Expense income1 = newExpense();
-        income1.setType(ExpenseType.INCOME);
+        Transaction income1 = newTransaction();
+        income1.setType(TransactionType.INCOME);
         repository.save(income1);
 
-        Expense income2 = newExpense();
-        income2.setType(ExpenseType.INCOME);
+        Transaction income2 = newTransaction();
+        income2.setType(TransactionType.INCOME);
         income2.setAmount(BigDecimal.valueOf(2.5));
         repository.save(income2);
 
-        Expense expense = newExpense();
+        Transaction expense = newTransaction();
         expense.setAmount(BigDecimal.valueOf(17.5));
         repository.save(expense);
 
-        List<ExpenseTypeTotal> balance = repository.totalsByType();
+        List<TransactionTypeTotal> balance = repository.totalsByType();
 
         assertEquals(2, balance.size());
 
-        for (ExpenseTypeTotal typeTotal : balance) {
-            if (typeTotal.getType() == ExpenseType.INCOME) {
+        for (TransactionTypeTotal typeTotal : balance) {
+            if (typeTotal.getType() == TransactionType.INCOME) {
                 assertEquals(0, BigDecimal.valueOf(15).compareTo(typeTotal.getTotal()));
             } else {
                 assertEquals(0, BigDecimal.valueOf(17.5).compareTo(typeTotal.getTotal()));
