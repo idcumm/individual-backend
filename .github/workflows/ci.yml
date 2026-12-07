@@ -14,15 +14,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - uses: gradle/actions/setup-gradle@v4   # sustituye al cache: de GitLab
+      - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew assemble
-      - uses: actions/upload-artifact@v4      # = artifacts: de GitLab
+      - uses: actions/upload-artifact@v4
         with:
           name: jar
           path: build/libs/*.jar
 
   test:
-    needs: build                              # = stages: en orden
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,13 +33,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew test
       - uses: actions/upload-artifact@v4
-        if: always()                          # = when: always
         with:
-          name: test-results
-          path: build/test-results/test/
+          name: JaCoCo
+          path: build/reports/jacoco/test/jacocoTestReport.xml
 
   sonar:
-    needs: build
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,13 +48,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+      - uses: actions/download-artifact@v4
+        with:
+          name: JaCoCo
+          path: build/reports/jacoco/test/
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew test jacocoTestReport sonar
+      - run: ./gradlew compileTestJava sonar
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   docker:
-    needs: [build, test, sonar]                     # no construye la imagen si fallan los tests
+    needs: sonar
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -79,10 +82,10 @@ jobs:
         run: docker push --all-tags $IMAGE
 
   deploy:
-      needs: docker
-      if: github.event_name == 'push'
-      runs-on: self-hosted
-      steps:
-        - uses: actions/checkout@v4
-        - run: cp deploy/docker-compose.yml ~/app/docker-compose.yml
-        - run: cd ~/app && docker compose pull backend && docker compose up -d backend
+    needs: docker
+    if: github.event_name == 'push'
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp deploy/docker-compose.yml ~/app/docker-compose.yml
+      - run: cd ~/app && docker compose pull backend && docker compose up -d backend
